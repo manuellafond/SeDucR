@@ -36,11 +36,11 @@ counts <- aggregate(time ~ duprate + dup_cost, data = subdat, FUN=length)
 sds <- aggregate(time ~ duprate + dup_cost, data = subdat, FUN=sd)
 
 
-pdf("figures/wgd-d.pdf")
+pdf("figures/wgd-d-small.pdf", width=5, height=5)
 ggplot(data=means) + geom_point(aes(dup_cost, time, col=duprate)) +
 	geom_errorbar(aes(dup_cost,ymin=time-2*sds$time/sqrt(counts$time),ymax=time+2*sds$time/sqrt(counts$time), col=duprate), width=0.5) + 
 	scale_x_continuous(breaks=seq(0,100,by=5)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual("Duplication/loss rate", values=1:5, labels=c(bquote(10^-8),bquote(10^-9),bquote(10^-10),bquote(10^-11),bquote(10^-15))) +
+	scale_colour_manual("Dup/loss rate", values=1:5, labels=c(bquote(10^-8),bquote(10^-9),bquote(10^-10),bquote(10^-11),bquote(10^-15))) +
 	theme(legend.position = c(.05, .95), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(delta)) + ylab("Time (s)")
 dev.off()
@@ -56,7 +56,7 @@ means <- aggregate(time ~ duprate + method, data = subdat, FUN=mean)
 counts <- aggregate(time ~ duprate + method, data = subdat, FUN=length)
 sds <- aggregate(time ~ duprate + method, data = subdat, FUN=sd)
 
-pdf("figures/wgd-duprate.pdf")
+pdf("figures/wgd-duprate-small.pdf", width=5, height=5)
 ggplot(data=means) + geom_point(aes(duprate, time, col=method)) +
 	geom_errorbar(aes(duprate,ymin=time-2*sds$time/sqrt(counts$time),ymax=time+2*sds$time/sqrt(counts$time), col=method), width=0.2) + 
 	scale_x_log10(minor_breaks=lb(TRUE)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
@@ -73,7 +73,7 @@ subopt$duprate <- 10^(-subopt$duprate)
 subopt[,-1] <- subopt[,-1]/subopt$nbinstances
 subopt <- melt(subopt, measure.vars = c("segdup","fastmultrec_greedy","lcamap"))
 
-pdf("figures/wgd-subopt.pdf")
+pdf("figures/wgd-subopt-small.pdf", width=5, height=5)
 ggplot(data=subopt) + geom_point(aes(duprate,value, col=variable)) + 
 	scale_x_log10(minor_breaks=lb(TRUE)) +
 	ylim(c(0,1)) +

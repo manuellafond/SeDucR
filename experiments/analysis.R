@@ -85,14 +85,14 @@ dcostlca$ratio <- dcostlca$solution_cost/dcostinsider$solution_cost
 dcost <- aggregate(dcostlca, by=list(dcostlca$dup_cost), FUN=mean)
 dcostsds <- aggregate(dcostlca, by=list(dcostlca$dup_cost), FUN=sd)
 
-pdf("figures/d-cost-insidervlca.pdf")
+pdf("figures/d-cost-insidervlca-small.pdf",width=5, height=5)
 ggplot(data=dcost) + geom_point(aes(dup_cost,ratio)) +
 	geom_errorbar(aes(dup_cost,ymin=ratio-2*dcostsds$ratio/sqrt(reps),ymax=ratio+2*dcostsds$ratio/sqrt(reps)), width=1) + 
 	scale_x_continuous(breaks=seq(0,100,by=5)) +
 	xlab(bquote(delta)) + ylab("Cost ratio")
 dev.off()
 
-pdf("figures/d-time.pdf")
+pdf("figures/d-time-small.pdf", width=5, height=5)
 ggplot(data=dmeans) + geom_point(aes(dup_cost,time, col=Group.2)) +
 	geom_errorbar(aes(dup_cost,ymin=time-2*dsds$time/sqrt(reps),ymax=time+2*dsds$time/sqrt(reps),col=Group.2), width=1) + 
 	scale_x_continuous(breaks=seq(0,100,by=5)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
@@ -147,19 +147,19 @@ rBcostlca$ratio <- rBcostlca$solution_cost/rBcostinsider$solution_cost
 rBcost <- aggregate(rBcostlca, by=list(rBcostlca$rb), FUN=mean)
 rBcostsds <- aggregate(rBcostlca, by=list(rBcostlca$rb), FUN=sd)
 
-pdf("figures/rB-cost-insidervlca.pdf")
+pdf("figures/rB-cost-insidervlca-small.pdf",width=5,height=5)
 ggplot(data=rBcost) + geom_point(aes(rb,ratio)) +
 	geom_errorbar(aes(rb,ymin=ratio-2*rBcostsds$ratio/sqrt(reps),ymax=ratio+2*rBcostsds$ratio/sqrt(reps)), width=0.2) + 
 	scale_x_continuous(breaks=seq(0,100,by=1)) +
 	xlab(bquote(r[B])) + ylab("Cost ratio")
 dev.off()
 
-pdf("figures/rB-time.pdf")
+pdf("figures/rB-time-small.pdf",width=5,height=5)
 ggplot(data=rBmeans) + geom_point(aes(rb,time, col=Group.2),position=position_dodge(width=0.2)) +
 	geom_errorbar(aes(rb,ymin=pmax(0,time-2*rBsds$time/sqrt(reps)),ymax=time+2*rBsds$time/sqrt(reps),col=Group.2), width=0.2,position=position_dodge(width=0.2)) + 
 	scale_x_continuous(breaks=seq(0,100,by=1)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
 	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
-	theme(legend.title=element_blank(), legend.position = c(.05, .95), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
+	theme(legend.title=element_blank(), legend.position = c(0.01, 0.99), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(r[B])) + ylab("Time (s)")
 dev.off()
 
