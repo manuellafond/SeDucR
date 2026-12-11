@@ -21,7 +21,7 @@ lb = function(maj, by=1, lower=0.1, radix=10) {
 }
 
 
-dat <- read.csv("stats_kowhai.csv", header=T)
+dat <- read.csv("stats_kowhai_sizes.csv", header=T)
 
 #default values
 nH <- 50
@@ -65,7 +65,7 @@ pdf("figures/nH-time.pdf")
 ggplot(data=nHmeans) + geom_point(aes(nh,time, col=Group.2)) +
 	geom_errorbar(aes(nh,ymin=time-2*nHsds$time/sqrt(reps),ymax=time+2*nHsds$time/sqrt(reps),col=Group.2), width=2) + 
 	scale_x_continuous(breaks=seq(0,100,by=20)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
 	theme(legend.title=element_blank(), legend.position = c(.95, .75), legend.justification = c("right", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(n[H])) + ylab("Time (s)")
 dev.off()
@@ -96,7 +96,7 @@ pdf("figures/d-time-small.pdf", width=5, height=5)
 ggplot(data=dmeans) + geom_point(aes(dup_cost,time, col=Group.2)) +
 	geom_errorbar(aes(dup_cost,ymin=time-2*dsds$time/sqrt(reps),ymax=time+2*dsds$time/sqrt(reps),col=Group.2), width=1) + 
 	scale_x_continuous(breaks=seq(0,100,by=5)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
 	theme(legend.title=element_blank(), legend.position = c(.95, .85), legend.justification = c("right", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(delta)) + ylab("Time (s)")
 dev.off()
@@ -127,7 +127,7 @@ pdf("figures/nP-time.pdf")
 ggplot(data=nPmeans) + geom_point(aes(np,time, col=Group.2)) +
 	geom_errorbar(aes(np,ymin=time-2*nPsds$time/sqrt(reps),ymax=time+2*nPsds$time/sqrt(reps),col=Group.2), width=2) + 
 	scale_x_continuous(breaks=seq(0,100,by=20)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
 	theme(legend.title=element_blank(), legend.position = c(.95, .75), legend.justification = c("right", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(n[P])) + ylab("Time (s)")
 dev.off()
@@ -158,7 +158,7 @@ pdf("figures/rB-time-small.pdf",width=5,height=5)
 ggplot(data=rBmeans) + geom_point(aes(rb,time, col=Group.2),position=position_dodge(width=0.2)) +
 	geom_errorbar(aes(rb,ymin=pmax(0,time-2*rBsds$time/sqrt(reps)),ymax=time+2*rBsds$time/sqrt(reps),col=Group.2), width=0.2,position=position_dodge(width=0.2)) + 
 	scale_x_continuous(breaks=seq(0,100,by=1)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
 	theme(legend.title=element_blank(), legend.position = c(0.01, 0.99), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(r[B])) + ylab("Time (s)")
 dev.off()
@@ -189,7 +189,7 @@ pdf("figures/pJ-time.pdf")
 ggplot(data=pJmeans) + geom_point(aes(pj,time, col=Group.2),position=position_dodge(width=0.05)) +
 	geom_errorbar(aes(pj,ymin=pmax(0,time-2*pJsds$time/sqrt(reps)),ymax=time+2*pJsds$time/sqrt(reps),col=Group.2), width=0.1,position=position_dodge(width=0.05)) + 
 	scale_x_continuous(breaks=seq(0,100,by=0.2)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
 	theme(legend.title=element_blank(), legend.position = c(.05, .95), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab(bquote(p[J])) + ylab("Time (s)")
 dev.off()

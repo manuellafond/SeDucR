@@ -21,7 +21,7 @@ lb = function(maj, by=1, lower=0.1, radix=10) {
   }
 }
 
-dat <- read.csv("stats_wgd_all.csv", header=T)
+dat <- read.csv("stats_wgd_all_sizes.csv", header=T)
 
 attach(dat)
 
@@ -60,7 +60,7 @@ pdf("figures/wgd-duprate-small.pdf", width=5, height=5)
 ggplot(data=means) + geom_point(aes(duprate, time, col=method)) +
 	geom_errorbar(aes(duprate,ymin=time-2*sds$time/sqrt(counts$time),ymax=time+2*sds$time/sqrt(counts$time), col=method), width=0.2) + 
 	scale_x_log10(minor_breaks=lb(TRUE)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
-	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","inSiDeR","LCA","segdup")) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
 	theme(legend.position = c(.05, .85), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab("Duplication/loss rate") + ylab("Time (s)")
 dev.off()
@@ -80,4 +80,43 @@ ggplot(data=subopt) + geom_point(aes(duprate,value, col=variable)) +
 	scale_colour_manual(values=c(4,3,2), labels=c("segdup","FastMultRec","LCA")) +
 	theme(legend.title=element_blank(),legend.position = c(.05, .95), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
 	xlab("Duplication/loss rate") + ylab("Proportion of suboptimal instances")
+dev.off()
+
+
+### 4. all methods vs number of genes, d = 15, colour = method
+
+subdat <- subset(dat, dup_cost == 15)
+attach(subdat)
+
+means <- aggregate(time ~ genetree_leaves + method, data = subdat, FUN=mean)
+counts <- aggregate(time ~ genetree_leaves + method, data = subdat, FUN=length)
+sds <- aggregate(time ~ genetree_leaves + method, data = subdat, FUN=sd)
+
+pdf("figures/wgd-numgenes.pdf")
+ggplot(data=means) + geom_point(aes(genetree_leaves, time, col=method)) +
+	#geom_errorbar(aes(genetree_leaves,ymin=time-2*sds$time/sqrt(counts$time),ymax=time+2*sds$time/sqrt(counts$time), col=method), width=0.2) + 
+	scale_x_log10(minor_breaks=lb(TRUE)) + scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
+	theme(legend.position = c(.05, .7), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
+	xlab("Number of individual genes") + ylab("Time (s)")
+dev.off()
+
+
+### 5. all methods vs number of species, d = 15, colour = method
+
+subdat <- subset(dat, dup_cost == 15)
+attach(subdat)
+
+means <- aggregate(time ~ speciestree_leaves + method, data = subdat, FUN=mean)
+counts <- aggregate(time ~ speciestree_leaves + method, data = subdat, FUN=length)
+sds <- aggregate(time ~ speciestree_leaves + method, data = subdat, FUN=sd)
+
+pdf("figures/wgd-numspecies.pdf")
+ggplot(data=means) + geom_point(aes(speciestree_leaves, time, col=method)) +
+	geom_errorbar(aes(speciestree_leaves,ymin=pmax(0,time-2*sds$time/sqrt(counts$time)),ymax=time+2*sds$time/sqrt(counts$time), col=method), width=0.5) + 
+	#scale_x_log10(minor_breaks=lb(TRUE)) + 
+	scale_y_log10(minor_breaks=lb(FALSE,by=2)) +
+	scale_colour_manual(values=c(3,1,2,4), labels=c("FastMultRec","SeDucR","LCA","segdup")) +
+	theme(legend.position = c(.05, .75), legend.justification = c("left", "top"), legend.box.just = "right", legend.margin = margin(6, 6, 6, 6)) +
+	xlab("Number of species") + ylab("Time (s)")
 dev.off()
